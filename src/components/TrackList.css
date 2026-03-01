@@ -1,0 +1,138 @@
+/* ============================================================
+   Track List / Grid + Skeleton Styles
+   ============================================================ */
+
+.track-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(200px, 1fr));
+    gap: 20px;
+}
+
+@media (max-width: 640px) {
+    .track-grid {
+        grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+        gap: 12px;
+    }
+}
+
+.track-list {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+/* ---------- Empty State ---------- */
+.track-empty {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    padding: 60px 20px;
+    color: var(--text-muted);
+    text-align: center;
+}
+
+.track-empty__icon {
+    font-size: 3rem;
+    margin-bottom: 12px;
+    opacity: 0.4;
+}
+
+.track-empty p {
+    font-size: 0.95rem;
+}
+
+/* ---------- Skeleton Pulse ---------- */
+@keyframes skeleton-pulse {
+
+    0%,
+    100% {
+        opacity: 0.15;
+    }
+
+    50% {
+        opacity: 0.3;
+    }
+}
+
+.skeleton-pulse {
+    background: var(--text-muted);
+    border-radius: 6px;
+    animation: skeleton-pulse 1.5s ease-in-out infinite;
+}
+
+/* ---------- Skeleton Card ---------- */
+.skeleton-card {
+    border-radius: 16px;
+    overflow: hidden;
+    background: var(--surface);
+    border: 1px solid var(--border);
+}
+
+.skeleton-card__art {
+    width: 100%;
+    aspect-ratio: 1;
+}
+
+.skeleton-card__body {
+    padding: 14px 16px 16px;
+}
+
+.skeleton-card__badge {
+    width: 60px;
+    height: 16px;
+    border-radius: 100px;
+    margin-bottom: 10px;
+}
+
+.skeleton-card__title {
+    height: 14px;
+    width: 80%;
+    margin-bottom: 8px;
+}
+
+.skeleton-card__artist {
+    height: 12px;
+    width: 55%;
+}
+
+/* ---------- Skeleton Row ---------- */
+.skeleton-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 16px;
+}
+
+.skeleton-row__btn {
+    width: 28px;
+    height: 28px;
+    border-radius: 50%;
+}
+
+.skeleton-row__art {
+    width: 44px;
+    height: 44px;
+    border-radius: 8px;
+}
+
+.skeleton-row__info {
+    flex: 1;
+}
+
+.skeleton-row__title {
+    height: 13px;
+    width: 45%;
+    margin-bottom: 6px;
+}
+
+.skeleton-row__artist {
+    height: 11px;
+    width: 30%;
+}
+
+.skeleton-row__dur {
+    width: 40px;
+    height: 12px;
+    border-radius: 4px;
+}

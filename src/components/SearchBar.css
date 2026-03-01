@@ -1,0 +1,112 @@
+/* ============================================================
+   Search Bar Styles — Glassmorphism
+   ============================================================ */
+
+.search-bar {
+    width: 100%;
+}
+
+.search-bar__form {
+    position: relative;
+    display: flex;
+    align-items: center;
+}
+
+.search-bar__icon {
+    position: absolute;
+    left: 18px;
+    color: var(--text-muted);
+    font-size: 0.95rem;
+    pointer-events: none;
+    z-index: 1;
+}
+
+.search-bar__input {
+    width: 100%;
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    background: var(--glass-bg);
+    backdrop-filter: blur(20px);
+    -webkit-backdrop-filter: blur(20px);
+    color: var(--text);
+    font-family: inherit;
+    outline: none;
+    transition: all 0.3s ease;
+}
+
+.search-bar--sm .search-bar__input {
+    padding: 12px 42px 12px 46px;
+    font-size: 0.9rem;
+}
+
+.search-bar--lg .search-bar__input {
+    padding: 18px 50px 18px 54px;
+    font-size: 1.1rem;
+    border-radius: 20px;
+}
+
+.search-bar--lg .search-bar__icon {
+    left: 22px;
+    font-size: 1.1rem;
+}
+
+.search-bar__input:focus {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 3px rgba(124, 58, 237, 0.15), 0 8px 32px rgba(0, 0, 0, 0.2);
+}
+
+.search-bar__input::placeholder {
+    color: var(--text-muted);
+}
+
+.search-bar__clear {
+    position: absolute;
+    right: 14px;
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    cursor: pointer;
+    padding: 6px;
+    border-radius: 8px;
+    display: flex;
+    align-items: center;
+    transition: all 0.2s ease;
+}
+
+.search-bar__clear:hover {
+    color: var(--text);
+    background: var(--surface-2);
+}
+
+.search-bar__filters {
+    display: flex;
+    gap: 8px;
+    margin-top: 12px;
+    flex-wrap: wrap;
+}
+
+.search-bar__chip {
+    border: 1px solid var(--border);
+    border-radius: 100px;
+    background: var(--surface);
+    color: var(--text-secondary);
+    padding: 7px 16px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.25s ease;
+    font-family: inherit;
+    white-space: nowrap;
+}
+
+.search-bar__chip:hover {
+    border-color: var(--accent);
+    color: var(--text);
+}
+
+.search-bar__chip--active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: white;
+    box-shadow: 0 2px 12px rgba(124, 58, 237, 0.3);
+}

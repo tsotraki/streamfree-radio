@@ -1,0 +1,127 @@
+/* ============================================================
+   Country Page Styles
+   ============================================================ */
+
+.country-page {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.country-page__back {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-family: inherit;
+    margin-bottom: 24px;
+}
+
+.country-page__back:hover {
+    border-color: var(--accent);
+    color: var(--text);
+}
+
+.country-page__header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 8px;
+}
+
+.country-page__header-icon {
+    font-size: 2rem;
+    color: var(--accent-2);
+}
+
+.country-page__title {
+    font-family: 'Outfit', sans-serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--text);
+    margin: 0;
+}
+
+.country-page__country-flag {
+    font-size: 3rem;
+    line-height: 1;
+}
+
+.country-page__subtitle {
+    font-size: 1rem;
+    color: var(--text-secondary);
+    margin: 0 0 32px;
+    line-height: 1.6;
+}
+
+/* Country Grid */
+.country-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(160px, 1fr));
+    gap: 12px;
+}
+
+.country-card {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 16px 18px;
+    border-radius: 14px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    font-family: inherit;
+    text-align: left;
+}
+
+.country-card:hover {
+    transform: translateY(-3px);
+    border-color: var(--accent);
+    box-shadow: 0 8px 24px rgba(0, 0, 0, 0.15);
+    background: linear-gradient(135deg, var(--surface), rgba(124, 58, 237, 0.04));
+}
+
+.country-card__flag {
+    font-size: 1.8rem;
+    line-height: 1;
+    flex-shrink: 0;
+}
+
+.country-card__name {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text);
+    line-height: 1.3;
+}
+
+/* Responsive */
+@media (max-width: 768px) {
+    .country-grid {
+        grid-template-columns: repeat(auto-fill, minmax(130px, 1fr));
+        gap: 8px;
+    }
+
+    .country-card {
+        padding: 12px 14px;
+    }
+
+    .country-card__flag {
+        font-size: 1.5rem;
+    }
+
+    .country-page__title {
+        font-size: 1.6rem;
+    }
+
+    .country-page__country-flag {
+        font-size: 2.4rem;
+    }
+}

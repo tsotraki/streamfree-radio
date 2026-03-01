@@ -1,0 +1,339 @@
+/* ============================================================
+   Track Card & Track Row Styles
+   ============================================================ */
+
+/* ---------- Card View ---------- */
+.track-card {
+    background: var(--surface);
+    border: 1px solid var(--border);
+    border-radius: 16px;
+    overflow: hidden;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    display: flex;
+    flex-direction: column;
+}
+
+.track-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--accent);
+    box-shadow: 0 12px 40px rgba(124, 58, 237, 0.15);
+}
+
+.track-card--active {
+    border-color: var(--accent);
+    box-shadow: 0 0 0 1px var(--accent), 0 8px 32px rgba(124, 58, 237, 0.2);
+}
+
+.track-card__art {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 1;
+    background: var(--surface-2);
+    overflow: hidden;
+}
+
+.track-card__art img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    transition: transform 0.4s ease;
+}
+
+.track-card:hover .track-card__art img {
+    transform: scale(1.05);
+}
+
+.track-card__play-btn {
+    position: absolute;
+    bottom: 12px;
+    right: 12px;
+    width: 44px;
+    height: 44px;
+    border-radius: 50%;
+    border: none;
+    background: var(--accent);
+    color: white;
+    cursor: pointer;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    font-size: 1rem;
+    opacity: 0;
+    transform: translateY(8px);
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 16px rgba(124, 58, 237, 0.4);
+}
+
+.track-card:hover .track-card__play-btn,
+.track-card--active .track-card__play-btn {
+    opacity: 1;
+    transform: translateY(0);
+}
+
+.track-card__play-btn:hover {
+    transform: scale(1.1) !important;
+    background: var(--accent-hover);
+}
+
+/* Equalizer animation */
+.track-card__equalizer {
+    position: absolute;
+    bottom: 12px;
+    left: 12px;
+    display: flex;
+    align-items: flex-end;
+    gap: 3px;
+    height: 20px;
+}
+
+.track-card__equalizer span {
+    width: 4px;
+    background: var(--accent);
+    border-radius: 2px;
+    animation: eq-bounce 0.8s ease-in-out infinite;
+}
+
+.track-card__equalizer span:nth-child(1) {
+    animation-delay: 0s;
+    height: 40%;
+}
+
+.track-card__equalizer span:nth-child(2) {
+    animation-delay: 0.15s;
+    height: 70%;
+}
+
+.track-card__equalizer span:nth-child(3) {
+    animation-delay: 0.3s;
+    height: 50%;
+}
+
+.track-card__equalizer span:nth-child(4) {
+    animation-delay: 0.45s;
+    height: 80%;
+}
+
+@keyframes eq-bounce {
+
+    0%,
+    100% {
+        transform: scaleY(0.4);
+    }
+
+    50% {
+        transform: scaleY(1);
+    }
+}
+
+.track-card__body {
+    padding: 14px 16px 8px;
+    flex: 1;
+}
+
+.track-card__top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 8px;
+}
+
+.track-card__duration {
+    font-size: 0.75rem;
+    color: var(--text-muted);
+    font-variant-numeric: tabular-nums;
+}
+
+.track-card__title {
+    margin: 0;
+    font-size: 0.9rem;
+    font-weight: 600;
+    color: var(--text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    line-height: 1.3;
+}
+
+.track-card__artist {
+    margin: 4px 0 0;
+    font-size: 0.8rem;
+    color: var(--text-secondary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.track-card__actions {
+    display: flex;
+    align-items: center;
+    gap: 4px;
+    padding: 6px 16px 14px;
+}
+
+.track-card__fav,
+.track-card__link {
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    cursor: pointer;
+    padding: 6px;
+    border-radius: 8px;
+    font-size: 0.85rem;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+}
+
+.track-card__fav:hover,
+.track-card__link:hover {
+    background: var(--surface-2);
+    color: var(--text);
+}
+
+.track-card__fav--active {
+    color: #ef4444 !important;
+}
+
+/* ---------- Row View ---------- */
+.track-row {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    padding: 10px 16px;
+    border-radius: 12px;
+    transition: all 0.2s ease;
+    cursor: default;
+}
+
+.track-row:hover {
+    background: var(--surface-2);
+}
+
+.track-row--active {
+    background: rgba(124, 58, 237, 0.08);
+    border: 1px solid rgba(124, 58, 237, 0.15);
+}
+
+.track-row__play {
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    cursor: pointer;
+    padding: 6px;
+    font-size: 0.8rem;
+    transition: color 0.2s;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-width: 28px;
+}
+
+.track-row__play:hover {
+    color: var(--accent);
+}
+
+.track-row--active .track-row__play {
+    color: var(--accent);
+}
+
+.track-row__art {
+    width: 44px;
+    height: 44px;
+    border-radius: 8px;
+    overflow: hidden;
+    flex-shrink: 0;
+}
+
+.track-row__art img {
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+}
+
+.track-row__info {
+    flex: 1;
+    min-width: 0;
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+}
+
+.track-row__title {
+    font-size: 0.88rem;
+    font-weight: 500;
+    color: var(--text);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.track-row__artist {
+    font-size: 0.78rem;
+    color: var(--text-secondary);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+}
+
+.track-row__duration {
+    font-size: 0.78rem;
+    color: var(--text-muted);
+    font-variant-numeric: tabular-nums;
+    min-width: 45px;
+    text-align: right;
+}
+
+.track-row__fav,
+.track-row__link {
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    cursor: pointer;
+    padding: 6px;
+    font-size: 0.78rem;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    text-decoration: none;
+    border-radius: 6px;
+}
+
+.track-row__fav:hover,
+.track-row__link:hover {
+    color: var(--text);
+    background: var(--surface);
+}
+
+.track-row__fav--active {
+    color: #ef4444 !important;
+}
+
+.track-row__remove {
+    background: none;
+    border: none;
+    color: var(--text-muted);
+    cursor: pointer;
+    padding: 6px;
+    font-size: 0.85rem;
+    transition: all 0.2s ease;
+    display: flex;
+    align-items: center;
+    border-radius: 6px;
+    opacity: 0;
+}
+
+.track-row:hover .track-row__remove {
+    opacity: 1;
+}
+
+.track-row__remove:hover {
+    color: #ef4444;
+    background: rgba(239, 68, 68, 0.1);
+}
+
+@media (max-width: 600px) {
+    .track-row__remove {
+        opacity: 1;
+    }
+}

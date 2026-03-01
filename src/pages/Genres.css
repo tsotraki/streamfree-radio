@@ -1,0 +1,118 @@
+/* ============================================================
+   Genres Page Styles
+   ============================================================ */
+
+.genres-page {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.genres-page__title {
+    font-family: 'Outfit', sans-serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--text);
+    margin: 0 0 8px;
+}
+
+.genres-page__subtitle {
+    font-size: 1rem;
+    color: var(--text-secondary);
+    margin: 0 0 32px;
+    line-height: 1.6;
+}
+
+.genres-page__back {
+    display: inline-flex;
+    align-items: center;
+    gap: 8px;
+    padding: 8px 16px;
+    border-radius: 10px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-secondary);
+    font-size: 0.85rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-family: inherit;
+    margin-bottom: 24px;
+}
+
+.genres-page__back:hover {
+    border-color: var(--accent);
+    color: var(--text);
+}
+
+.genres-page__header {
+    display: flex;
+    align-items: center;
+    gap: 16px;
+    margin-bottom: 8px;
+}
+
+.genres-page__genre-icon {
+    font-size: 2.5rem;
+    width: 56px;
+    height: 56px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 16px;
+    background: color-mix(in srgb, var(--genre-color, var(--accent)) 15%, transparent);
+    flex-shrink: 0;
+}
+
+/* Genre Grid */
+.genres-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fill, minmax(150px, 1fr));
+    gap: 12px;
+}
+
+.genre-card {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    gap: 10px;
+    padding: 28px 16px;
+    border-radius: 16px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    cursor: pointer;
+    transition: all 0.3s cubic-bezier(0.4, 0, 0.2, 1);
+    font-family: inherit;
+}
+
+.genre-card:hover {
+    transform: translateY(-4px);
+    border-color: var(--genre-color, var(--accent));
+    box-shadow: 0 8px 32px color-mix(in srgb, var(--genre-color, var(--accent)) 20%, transparent);
+    background: linear-gradient(180deg, var(--surface), color-mix(in srgb, var(--genre-color, var(--accent)) 6%, transparent));
+}
+
+.genre-card__icon {
+    font-size: 2.2rem;
+}
+
+.genre-card__name {
+    font-size: 0.85rem;
+    font-weight: 600;
+    color: var(--text);
+}
+
+@media (max-width: 768px) {
+    .genres-grid {
+        grid-template-columns: repeat(auto-fill, minmax(110px, 1fr));
+        gap: 8px;
+    }
+
+    .genre-card {
+        padding: 20px 12px;
+    }
+
+    .genres-page__title {
+        font-size: 1.6rem;
+    }
+}

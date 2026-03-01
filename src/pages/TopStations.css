@@ -1,0 +1,75 @@
+/* ============================================================
+   Top Stations Page Styles
+   ============================================================ */
+
+.top-page {
+    max-width: 1200px;
+    margin: 0 auto;
+}
+
+.top-page__title {
+    font-family: 'Outfit', sans-serif;
+    font-size: 2.5rem;
+    font-weight: 800;
+    margin: 0 0 12px;
+    background: linear-gradient(135deg, var(--text), var(--text-secondary));
+    -webkit-background-clip: text;
+    -webkit-text-fill-color: transparent;
+    background-clip: text;
+}
+
+.top-page__subtitle {
+    font-size: 1.1rem;
+    color: var(--text-secondary);
+    margin: 0 0 48px;
+    max-width: 600px;
+    line-height: 1.6;
+}
+
+.top-page__section {
+    margin-bottom: 60px;
+}
+
+.top-page__section-title {
+    font-family: 'Outfit', sans-serif;
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--text);
+    margin: 0 0 24px;
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.top-page__section-title span {
+    font-size: 1.8rem;
+    background: rgba(255, 255, 255, 0.05);
+    width: 48px;
+    height: 48px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+}
+
+@media (max-width: 768px) {
+    .top-page__title {
+        font-size: 2rem;
+    }
+
+    .top-page__subtitle {
+        font-size: 0.95rem;
+        margin-bottom: 32px;
+    }
+
+    .top-page__section-title {
+        font-size: 1.3rem;
+    }
+
+    .top-page__section-title span {
+        width: 40px;
+        height: 40px;
+        font-size: 1.4rem;
+    }
+}

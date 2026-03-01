@@ -1,0 +1,90 @@
+/* ============================================================
+   Library Page Styles
+   ============================================================ */
+
+.library-page {
+    max-width: 1000px;
+    margin: 0 auto;
+}
+
+.library-page__title {
+    font-family: 'Outfit', sans-serif;
+    font-size: 2rem;
+    font-weight: 700;
+    color: var(--text);
+    margin: 0 0 24px;
+}
+
+.library-tabs {
+    display: flex;
+    gap: 6px;
+    margin-bottom: 28px;
+}
+
+.library-tab {
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 20px;
+    border-radius: 12px;
+    border: 1px solid var(--border);
+    background: var(--surface);
+    color: var(--text-secondary);
+    font-size: 0.88rem;
+    font-weight: 500;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-family: inherit;
+}
+
+.library-tab:hover {
+    border-color: var(--accent);
+    color: var(--text);
+}
+
+.library-tab--active {
+    background: var(--accent);
+    border-color: var(--accent);
+    color: white;
+}
+
+.library-tab__count {
+    font-size: 0.72rem;
+    background: rgba(255, 255, 255, 0.2);
+    padding: 2px 8px;
+    border-radius: 100px;
+    font-weight: 600;
+}
+
+.library-tab--active .library-tab__count {
+    background: rgba(255, 255, 255, 0.25);
+}
+
+.library-content {}
+
+.library-content__actions {
+    display: flex;
+    justify-content: flex-end;
+    margin-bottom: 16px;
+}
+
+.library-clear {
+    display: flex;
+    align-items: center;
+    gap: 6px;
+    background: none;
+    border: 1px solid var(--border);
+    color: var(--text-muted);
+    padding: 8px 16px;
+    border-radius: 10px;
+    font-size: 0.8rem;
+    cursor: pointer;
+    transition: all 0.2s ease;
+    font-family: inherit;
+}
+
+.library-clear:hover {
+    border-color: #ef4444;
+    color: #ef4444;
+    background: rgba(239, 68, 68, 0.06);
+}
